@@ -1,0 +1,118 @@
+{
+  "project_id": "test2",
+  "startup_name": "TestAI",
+  "idea": "AI tools for developers",
+  "industry": "SaaS",
+  "target_customers": "Developers",
+  "target_country": "US",
+  "business_model": "Subscription",
+  "market_data": {
+    "tam": "Global Software as a Service (SaaS) market size valued at USD 315.68 billion in 2025, according to the 'Software as a Service [SaaS] Market Size, Global Report, 2034'.",
+    "sam": "North American SaaS market, estimated at 42.60% of the global market (equivalent to USD 134.48 billion in 2025), based on Tavily's market share analysis.",
+    "som": "Serviceable Obtainable Market estimated at 0.1% of the North American market, representing USD 134.48 million, targeting US developers with subscription-based AI tools.",
+    "tam_value": 315680000000,
+    "sam_value": 134479680000,
+    "som_value": 134479680,
+    "market_size": "The global SaaS market was valued at USD 315.68 billion in 2025 and is projected to grow to USD 1,482.44 billion by 2034. North America dominates the market with a 42.60% share in 2025, driven by robust cloud infrastructure and enterprise adoption.",
+    "industry_growth": "The global SaaS market is projected to grow at a CAGR of 18.7% from 2026 to 2034 (Software as a Service [SaaS] Market Size, Global Report, 2034), with other sources projecting an 18.3% CAGR from 2024 to 2030.",
+    "growth_rate": 18.7,
+    "gdp_context": "The target country context (based on provided World Bank data) shows a GDP of $3.96 trillion in 2025 with a strong annual growth rate of 7.57%.",
+    "internet_penetration": "70% of the population used the internet in 2025, according to World Bank indicators.",
+    "five_year_projections": [
+      {
+        "year": 2025,
+        "value": 315680000000,
+        "label": "$315.68B"
+      },
+      {
+        "year": 2026,
+        "value": 375570000000,
+        "label": "$375.57B"
+      },
+      {
+        "year": 2027,
+        "value": 445800000000,
+        "label": "$445.8B"
+      },
+      {
+        "year": 2028,
+        "value": 529170000000,
+        "label": "$529.17B"
+      },
+      {
+        "year": 2029,
+        "value": 628120000000,
+        "label": "$628.12B"
+      }
+    ],
+    "trends": [
+      "AI-native product design shaping the next generation of SaaS applications.",
+      "Widespread adoption of usage-based pricing models alongside traditional subscriptions.",
+      "Rise of Low-Code/No-Code (LCNC) offerings allowing custom tool building.",
+      "Enterprise-scale adoption of multi-cloud SaaS strategies (e.g., Coca-Cola's $1.1B Microsoft partnership).",
+      "Vertical specialization and tailor-made SaaS offerings replacing generic tools."
+    ],
+    "opportunities": [
+      "Developing specialized AI-native tools specifically optimized for developers to streamline workflows.",
+      "Capturing market share in North America, which holds a dominant 42.60% of the global SaaS market.",
+      "Implementing flexible usage-based pricing to lower the barrier to entry for individual developers and small teams."
+    ],
+    "confidence_score": 85,
+    "data_quality": "high",
+    "citations": [
+      "Software as a Service [SaaS] Market Size, Global Report, 2034",
+      "Tavily - Software As A Service Market Size, Share Analysis",
+      "Tavily - Software-as-a-Service (SaaS) Industry Outlook 2025-2030",
+      "15 top SaaS trends & opportunities for 2025 you should know",
+      "11 Top SaaS Industry Trends (2024) - Exploding Topics"
+    ],
+    "_real_data_sources": {
+      "market_size": "SaaS market size TAM revenue 2024 2025 global",
+      "growth_rate": "SaaS industry growth rate CAGR forecast 2024 2025",
+      "competitors": "top startups companies SaaS US 2024",
+      "trends": "SaaS technology trends emerging 2024 2025",
+      "funding": "SaaS startup funding investment venture capital 2024",
+      "regulations": "SaaS regulations compliance requirements US",
+      "startup_specific": "TestAI AI tools for developers similar startups",
+      "news": "SaaS US startup news 2024"
+    },
+    "_world_bank_raw": {
+      "gdp": {
+        "value": 3956067115771.63,
+        "year": "2025",
+        "indicator": "GDP (current US$)"
+      },
+      "gdp_growth": {
+        "value": 7.56666179284244,
+        "year": "2025",
+        "indicator": "GDP growth (annual %)"
+      },
+      "internet_users": {
+        "value": 70,
+        "year": "2025",
+        "indicator": "Individuals using the Internet (% of population)"
+      },
+      "population": {
+        "value": 1463865525,
+        "year": "2025",
+        "indicator": "Population, total"
+      },
+      "gni_per_capita": {
+        "value": 2760,
+        "year": "2025",
+        "indicator": "GNI per capita, Atlas method (current US$)"
+      },
+      "inflation": {
+        "value": 2.39884954182294,
+        "year": "2025",
+        "indicator": "Inflation, consumer prices (annual %)"
+      }
+    },
+    "_country_info": {},
+    "_sources_count": 26,
+    "_data_timestamp": "2026-08-18T13:39:05.868739"
+  },
+  "completed_agents": [
+    "market_agent"
+  ]
+}

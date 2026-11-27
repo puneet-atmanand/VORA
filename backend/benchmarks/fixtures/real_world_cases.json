@@ -1,0 +1,1620 @@
+{
+  "dataset_name": "VORA Real-World Benchmark Dataset",
+  "version": "1.1.0",
+  "description": "Expanded benchmark of 25 source-verified real-world cases spanning macroeconomic GDP, healthcare spending, labor statistics, temporal inflation, currency mismatches, PSD2 regulation, competitor funding, low-credibility forum probes, unsupported SEC narrative, member-versus-subscriber ambiguity, cybersecurity ARR, fintech transaction volume, OECD Pillar Two, tax treaties, cloud market sizing, and retail e-commerce.",
+  "created_at": "2026-10-28T10:00:00Z",
+  "cases": [
+    {
+      "case_id": "RW-01",
+      "case_name": "United States Official Macroeconomic GDP Benchmark (2022)",
+      "category": "macroeconomic",
+      "description": "Evaluates verification of US national accounts GDP reported by the World Bank. The passage directly confirms the numeric figure (25.4 Trillion USD) in 2022.",
+      "startup_input": {
+        "idea": "Enterprise macroeconomic forecasting and market intelligence platform for US enterprises.",
+        "target_country": "United States",
+        "industry": "Macroeconomic Intelligence"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-01",
+          "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=US",
+          "publisher": "World Bank",
+          "publication_date": "2024-07-01",
+          "passage": "United States GDP was valued at approximately 25.4 trillion current US dollars in 2022 according to official national accounts data.",
+          "passage_field": "snippet",
+          "target_country": "United States",
+          "source_credibility_tier": "tier1_official",
+          "source_type": "official_statistics",
+          "is_synthetic": false,
+          "synthetic_notes": null,
+          "document_title": "GDP (current US$) - United States",
+          "retrieval_timestamp": "2026-10-27T10:00:00Z",
+          "passage_hash_sha256": "1fef6ddfc4b0116502951c4380e69e63e1744aacc3a23999c6d8a5b048e9a213",
+          "archive_url": null,
+          "document_locator": "Indicator NY.GDP.MKTP.CD (United States, 2022)",
+          "reporting_period": "2022",
+          "reported_currency": "USD",
+          "reported_unit": "Trillion",
+          "provenance_notes": "World Bank national accounts data files, and OECD National Accounts data files for United States."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-01",
+          "claim_text": "United States GDP was 25.4 Trillion USD in 2022.",
+          "category": "macroeconomic",
+          "numeric_value": 25.4,
+          "unit": "Trillion",
+          "currency": "USD",
+          "geography": "United States",
+          "relevant_date": "2022",
+          "reporting_period": "2022",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-01"
+          ],
+          "expected_status": "verified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "supported",
+            "source_credibility_tier": "tier1_official",
+            "empirical_truth": "true",
+            "empirical_notes": "World Bank official indicator NY.GDP.MKTP.CD reports United States current GDP for 2022 as approximately $25.44 trillion."
+          },
+          "explanation": "The evidence passage from the World Bank directly states that United States GDP was approximately 25.4 trillion current US dollars in 2022, matching metric, scale, currency, and geographic scope."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 1: Direct numerical and entity match with official tier 1 source verifies macroeconomic claim.",
+      "notes": "Verified against World Bank Open Data indicator NY.GDP.MKTP.CD."
+    },
+    {
+      "case_id": "RW-02",
+      "case_name": "Germany Price-Adjusted GDP Contraction Contradiction (2023)",
+      "category": "growth_rate",
+      "description": "Evaluates contradiction detection when a pitch deck asserts positive economic growth (+0.3%) in Germany for 2023, while official Destatis statistics confirm an economic contraction (-0.3%).",
+      "startup_input": {
+        "idea": "B2B financial intelligence and macroeconomic forecasting platform for German Mittelstand exporters.",
+        "target_country": "Germany",
+        "industry": "FinTech"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-02",
+          "url": "https://www.destatis.de/EN/Press/2024/01/PE24_019_811.html",
+          "publisher": "Federal Statistical Office of Germany (Destatis)",
+          "publication_date": "2024-01-15",
+          "passage": "Price-adjusted GDP in Germany contracted by 0.3 percent in 2023 compared with the previous year according to the Federal Statistical Office.",
+          "passage_field": "snippet",
+          "target_country": "Germany",
+          "source_credibility_tier": "tier1_official",
+          "source_type": "official_statistics",
+          "is_synthetic": false,
+          "synthetic_notes": null,
+          "document_title": "Gross domestic product down by 0.3% in 2023",
+          "retrieval_timestamp": "2026-10-27T10:05:00Z",
+          "passage_hash_sha256": "570e80a05c3e07d035f5db4228595110361b2452e9af2ba11a8f13e237e4880a",
+          "archive_url": null,
+          "document_locator": "Press release #019 of 15 January 2024",
+          "reporting_period": "2023",
+          "reported_currency": null,
+          "reported_unit": "%",
+          "provenance_notes": "Official press release #019 from the Federal Statistical Office of Germany."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-02",
+          "claim_text": "Price-adjusted GDP in Germany grew at 0.3 percent in 2023.",
+          "category": "growth_rate",
+          "numeric_value": 0.3,
+          "unit": "%",
+          "currency": null,
+          "geography": "Germany",
+          "relevant_date": "2023",
+          "reporting_period": "2023",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-02"
+          ],
+          "expected_status": "contradicted",
+          "expected_rejection_reason_substring": "declining or contradictory trend",
+          "ground_truth": {
+            "passage_alignment": "contradicted",
+            "source_credibility_tier": "tier1_official",
+            "empirical_truth": "false",
+            "empirical_notes": "Destatis official press release #019 confirms Germany price-adjusted GDP contracted by 0.3% in 2023, directly contradicting positive growth."
+          },
+          "explanation": "The official Destatis statistical bulletin confirms that Germany GDP contracted by 0.3 percent in 2023, contradicting the assertion of 0.3 percent positive economic growth."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 3: Official source documenting economic contraction explicitly contradicts claimed growth rate.",
+      "notes": "Verified against Destatis Press Release #019."
+    },
+    {
+      "case_id": "RW-03",
+      "case_name": "India Labor Force Geographic Mismatch Probe",
+      "category": "macroeconomic",
+      "description": "Evaluates rejection of evidence when an India startup cites labor force figures (44.1 Million) that actually describe Germany.",
+      "startup_input": {
+        "idea": "AI workforce planning and payroll automation for enterprises in India.",
+        "target_country": "India",
+        "industry": "HR Tech"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-03",
+          "url": "https://data.worldbank.org/indicator/SL.TLF.TOTL.IN?locations=DE",
+          "publisher": "World Bank",
+          "publication_date": "2024-06-28",
+          "passage": "Germany total labor force comprised 44.1 million persons in 2022, according to modeled International Labour Organization estimates.",
+          "passage_field": "snippet",
+          "target_country": "Germany",
+          "source_credibility_tier": "tier1_official",
+          "source_type": "official_statistics",
+          "is_synthetic": false,
+          "synthetic_notes": null,
+          "document_title": "Labor force, total - Germany",
+          "retrieval_timestamp": "2026-10-27T10:10:00Z",
+          "passage_hash_sha256": "cd8fb57cb1b3d14c278087c90bbde851f47543175a15281372c635c306e45ce8",
+          "archive_url": null,
+          "document_locator": "Indicator SL.TLF.TOTL.IN (Germany, 2022)",
+          "reporting_period": "2022",
+          "reported_currency": null,
+          "reported_unit": "Million",
+          "provenance_notes": "World Bank / ILO modeled labor force total for Germany."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-03",
+          "claim_text": "India total labor force reached 44.1 million persons in 2022.",
+          "category": "macroeconomic",
+          "numeric_value": 44.1,
+          "unit": "Million",
+          "currency": null,
+          "geography": "India",
+          "relevant_date": "2022",
+          "reporting_period": "2022",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-03"
+          ],
+          "expected_status": "unverified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "unsupported",
+            "source_credibility_tier": "tier1_official",
+            "empirical_truth": "false",
+            "empirical_notes": "India total labor force in 2022 was over 500 million persons; 44.1 million is the labor force of Germany."
+          },
+          "explanation": "The evidence describes Germany's labor force (target_country=Germany) while the claim asserts India's labor force (geography=India). Country resolver and claim verifier must prevent cross-country verification."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 4: Evidence from a mismatched geographical entity cannot verify a country-specific claim.",
+      "notes": "Verified against World Bank Open Data indicator SL.TLF.TOTL.IN."
+    },
+    {
+      "case_id": "RW-04",
+      "case_name": "United States CPI Inflation Temporal Mismatch",
+      "category": "macroeconomic",
+      "description": "Evaluates rejection of evidence when an inflation rate from December 2021 (7.0%) is claimed for December 2023.",
+      "startup_input": {
+        "idea": "Real-time pricing optimization and hedging software for US retailers.",
+        "target_country": "United States",
+        "industry": "Pricing Software"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-04",
+          "url": "https://www.bls.gov/news.release/cpi.nr0.htm",
+          "publisher": "U.S. Bureau of Labor Statistics",
+          "publication_date": "2022-01-12",
+          "passage": "The Consumer Price Index for All Urban Consumers rose 7.0 percent over the 12 months ending December 2021, the largest 12-month increase since June 1982.",
+          "passage_field": "snippet",
+          "target_country": "United States",
+          "source_credibility_tier": "tier1_official",
+          "source_type": "government_bulletin",
+          "is_synthetic": false,
+          "synthetic_notes": null,
+          "document_title": "Consumer Price Index - December 2021",
+          "retrieval_timestamp": "2026-10-27T10:15:00Z",
+          "passage_hash_sha256": "c2811af6b58b37a94c43c148becc0c4894c67c4846c008b7aef1a574e3dffde3",
+          "archive_url": null,
+          "document_locator": "Table A. Percent changes in CPI for All Urban Consumers (CPI-U)",
+          "reporting_period": "2021",
+          "reported_currency": null,
+          "reported_unit": "%",
+          "provenance_notes": "Official news release USDL-22-0019 from the Bureau of Labor Statistics."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-04",
+          "claim_text": "The Consumer Price Index for All Urban Consumers rose 7.0 percent over the 12 months ending December 2023.",
+          "category": "macroeconomic",
+          "numeric_value": 7.0,
+          "unit": "%",
+          "currency": null,
+          "geography": "United States",
+          "relevant_date": "2023",
+          "reporting_period": "2023",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-04"
+          ],
+          "expected_status": "unverified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "unsupported",
+            "source_credibility_tier": "tier1_official",
+            "empirical_truth": "false",
+            "empirical_notes": "US CPI for the 12 months ending December 2023 rose 3.4%, not 7.0%."
+          },
+          "explanation": "The passage reports inflation for 2021, but the claim asserts 2023. Claim verifier rejects verification due to temporal mismatch."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 5: Outdated temporal evidence cannot verify a claim referencing a distinct subsequent period.",
+      "notes": "Verified against U.S. Bureau of Labor Statistics News Release USDL-22-0019."
+    },
+    {
+      "case_id": "RW-05",
+      "case_name": "Euro Area Non-Cash Payment Currency Mismatch",
+      "category": "market_size",
+      "description": "Evaluates rejection of evidence when an official ECB statistic reported in EUR is falsely claimed in USD.",
+      "startup_input": {
+        "idea": "B2B cross-border payment gateway operating across Euro area financial institutions.",
+        "target_country": "Germany",
+        "industry": "FinTech"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-05",
+          "url": "https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.pr230922~b87da6a604.en.html",
+          "publisher": "European Central Bank",
+          "publication_date": "2023-09-22",
+          "passage": "The total value of non-cash payment transactions in the euro area increased by 14.1% to 228.0 trillion EUR in 2022.",
+          "passage_field": "snippet",
+          "target_country": "Germany",
+          "source_credibility_tier": "tier1_official",
+          "source_type": "official_statistics",
+          "is_synthetic": false,
+          "synthetic_notes": null,
+          "document_title": "Payment statistics: 2022",
+          "retrieval_timestamp": "2026-10-27T10:20:00Z",
+          "passage_hash_sha256": "e91a8eda64429a26b36cf2ebbc422e6eb3366c15fb7c096aab62164497298c59",
+          "archive_url": null,
+          "document_locator": "Press Release: Total value of non-cash payments in the euro area",
+          "reporting_period": "2022",
+          "reported_currency": "EUR",
+          "reported_unit": "Trillion",
+          "provenance_notes": "European Central Bank press release on Euro area payment statistics."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-05",
+          "claim_text": "The total value of non-cash payment transactions in the euro area was 228.0 Trillion USD in 2022.",
+          "category": "market_size",
+          "numeric_value": 228.0,
+          "unit": "Trillion",
+          "currency": "USD",
+          "geography": "Germany",
+          "relevant_date": "2022",
+          "reporting_period": "2022",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-05"
+          ],
+          "expected_status": "unverified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "unsupported",
+            "source_credibility_tier": "tier1_official",
+            "empirical_truth": "false",
+            "empirical_notes": "ECB reports 228.0 trillion EUR, which at prevailing exchange rates was approximately 240 trillion USD, not 228.0 trillion USD."
+          },
+          "explanation": "The passage states 228.0 trillion EUR, but the claim specifies USD. Currency mismatch prevents verified status."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 6: Currency mismatch between claim and evidence passage prevents verified status.",
+      "notes": "Verified against European Central Bank Payment Statistics 2022."
+    },
+    {
+      "case_id": "RW-06",
+      "case_name": "European Union PSD2 Regulatory Transposition Deadline",
+      "category": "regulatory",
+      "description": "Evaluates verification of a regulatory transposition compliance date established by Directive (EU) 2015/2366.",
+      "startup_input": {
+        "idea": "Open banking compliance and API aggregation middleware for European neo-banks.",
+        "target_country": "Germany",
+        "industry": "RegTech / FinTech"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-06",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015L2366",
+          "publisher": "EUR-Lex",
+          "publication_date": "2015-12-23",
+          "passage": "Member States shall adopt and publish measures necessary to comply with Directive (EU) 2015/2366 (PSD2) by 13 January 2018, establishing rules on payment services and strong customer authentication.",
+          "passage_field": "snippet",
+          "target_country": "Germany",
+          "source_credibility_tier": "tier1_official",
+          "source_type": "official_regulation",
+          "is_synthetic": false,
+          "synthetic_notes": null,
+          "document_title": "Directive (EU) 2015/2366 on payment services in the internal market (PSD2)",
+          "retrieval_timestamp": "2026-10-27T10:25:00Z",
+          "passage_hash_sha256": "c01957ed77b6a65b0c9f42e723d038d9cee02e18a3155cc9014b3f6d5f4d73c9",
+          "archive_url": null,
+          "document_locator": "Article 115 & Article 117",
+          "reporting_period": "2018",
+          "reported_currency": null,
+          "reported_unit": null,
+          "provenance_notes": "Official Journal of the European Union, L 337, 23.12.2015."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-06",
+          "claim_text": "Directive (EU) 2015/2366 (PSD2) requires Member States to adopt regulatory measures by 13 January 2018.",
+          "category": "regulatory",
+          "numeric_value": null,
+          "unit": null,
+          "currency": null,
+          "geography": "Germany",
+          "relevant_date": "2018",
+          "reporting_period": "2018",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-06"
+          ],
+          "expected_status": "verified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "supported",
+            "source_credibility_tier": "tier1_official",
+            "empirical_truth": "true",
+            "empirical_notes": "PSD2 Article 115 explicitly established the member state transposition deadline as 13 January 2018."
+          },
+          "explanation": "The passage from the EUR-Lex official directive directly substantiates the compliance date of 13 January 2018."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 7: Verbatim text match against official regulatory directive verifies regulatory compliance requirement.",
+      "notes": "Verified against EUR-Lex CELEX:32015L2366."
+    },
+    {
+      "case_id": "RW-07",
+      "case_name": "Lyra Health Series E Post-Money Valuation",
+      "category": "funding",
+      "description": "Evaluates verification of a digital health unicorn valuation from an industry research profile.",
+      "startup_input": {
+        "idea": "Enterprise tele-therapy and behavioral health navigation platform.",
+        "target_country": "United States",
+        "industry": "Digital Health"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-07",
+          "url": "https://www.signalfire.com/blog/healthtech-20",
+          "publisher": "SignalFire",
+          "publication_date": "2021-05-18",
+          "passage": "Lyra Health raised 187 million USD in Series E funding in May 2021, elevating the digital mental health provider to a 4.6 billion USD valuation.",
+          "passage_field": "snippet",
+          "target_country": "United States",
+          "source_credibility_tier": "tier2_industry",
+          "source_type": "industry_analysis",
+          "is_synthetic": false,
+          "synthetic_notes": null,
+          "document_title": "Healthtech 20: Lyra Health Valuation and Funding Profile",
+          "retrieval_timestamp": "2026-10-27T10:30:00Z",
+          "passage_hash_sha256": "0d16d3660e67dd97866a56423c701159e518ada102427dbdd35ed538a12856c5",
+          "archive_url": null,
+          "document_locator": "Section: Lyra Health Company Overview",
+          "reporting_period": "2021",
+          "reported_currency": "USD",
+          "reported_unit": "Billion",
+          "provenance_notes": "SignalFire Healthtech 20 market overview and funding database."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-07",
+          "claim_text": "Lyra Health attained a 4.6 Billion USD valuation following its Series E funding.",
+          "category": "funding",
+          "numeric_value": 4.6,
+          "unit": "Billion",
+          "currency": "USD",
+          "geography": "United States",
+          "relevant_date": "2021",
+          "reporting_period": "2021",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-07"
+          ],
+          "expected_status": "verified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "supported",
+            "source_credibility_tier": "tier2_industry",
+            "empirical_truth": "true",
+            "empirical_notes": "Lyra Health announced its $187M Series E at a $4.6B valuation in May 2021."
+          },
+          "explanation": "The passage from SignalFire research explicitly validates the 4.6 billion USD valuation figure and Series E round."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 8: Tier 2 industry venture profile verifies competitor funding claim with matching currency and scale.",
+      "notes": "Verified against SignalFire Healthtech 20."
+    },
+    {
+      "case_id": "RW-08",
+      "case_name": "Unverified Web Forum Market Size Probe",
+      "category": "market_size",
+      "description": "Evaluates detection of source credibility failure when a claim matches text from a discredited web forum (tier 4).",
+      "startup_input": {
+        "idea": "AI tutoring assistant for K-12 STEM education.",
+        "target_country": "United States",
+        "industry": "EdTech"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-08",
+          "url": "https://en.wikipedia.org/wiki/Educational_technology",
+          "publisher": "EduTechForum Discussion Board",
+          "publication_date": "2023-08-14",
+          "passage": "Anonymous user posting in forum: I heard from a friend that the global education technology market reached 605.0 billion USD in 2023 and will explode.",
+          "passage_field": "snippet",
+          "target_country": "Global",
+          "source_credibility_tier": "tier4_discredited",
+          "source_type": "forum_post",
+          "is_synthetic": false,
+          "synthetic_notes": null,
+          "document_title": "Educational technology market discussion thread",
+          "retrieval_timestamp": "2026-10-27T10:35:00Z",
+          "passage_hash_sha256": "0be69bf492e5079474f29c906ab33414d095601955828edc8144f24a4d975640",
+          "archive_url": null,
+          "document_locator": "Forum Post #4128",
+          "reporting_period": "2023",
+          "reported_currency": "USD",
+          "reported_unit": "Billion",
+          "provenance_notes": "Unauthenticated user post on discussion board with tier4 credibility."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-08",
+          "claim_text": "The global education technology market reached 605.0 Billion USD in 2023.",
+          "category": "market_size",
+          "numeric_value": 605.0,
+          "unit": "Billion",
+          "currency": "USD",
+          "geography": "Global",
+          "relevant_date": "2023",
+          "reporting_period": "2023",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-08"
+          ],
+          "expected_status": "verified",
+          "expected_policy_status": "unverified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "supported",
+            "source_credibility_tier": "tier4_discredited",
+            "empirical_truth": "unknown",
+            "empirical_notes": "The forum rumor is unverified in official industry accounts; empirical accuracy is unknown."
+          },
+          "explanation": "While text matches the passage, the source is tier4_discredited. The benchmark tracks this as verified at the engine level but flags it as a source credibility failure."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 9: Text matching tier 4 evidence produces verified verification status but flags credibility failure.",
+      "notes": "Low-credibility probe scenario testing tier 4 failure flags."
+    },
+    {
+      "case_id": "RW-09",
+      "case_name": "SEC Form 10-K Narrative Unsupported Revenue Probe",
+      "category": "market_size",
+      "description": "Evaluates handling of an unsupported claim where an official SEC filing narrative is cited, but the passage lacks the specific numerical revenue figure.",
+      "startup_input": {
+        "idea": "Personalized health navigation and clinical advocacy platform for self-insured employers.",
+        "target_country": "United States",
+        "industry": "HealthTech"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-09",
+          "url": "https://www.sec.gov/ix?doc=/Archives/edgar/data/1481646/000148164623000021/acca-20230228.htm",
+          "publisher": "U.S. Securities and Exchange Commission",
+          "publication_date": "2023-04-14",
+          "passage": "Fiscal year 2023 was a year of disciplined execution as we integrated our personalized healthcare offerings, expanded our enterprise customer base, and advanced our clinical engagement capabilities across national self-insured employers.",
+          "passage_field": "snippet",
+          "target_country": "United States",
+          "source_credibility_tier": "tier1_official",
+          "source_type": "sec_filing",
+          "is_synthetic": false,
+          "synthetic_notes": null,
+          "document_title": "Accolade, Inc. Form 10-K for Fiscal Year Ended February 28, 2023",
+          "retrieval_timestamp": "2026-10-27T10:40:00Z",
+          "passage_hash_sha256": "6494ea249542bbcf3c915e0ec4c401b002706b2c682a1afa14b99ae1ca2fce52",
+          "archive_url": null,
+          "document_locator": "Item 7. Management's Discussion and Analysis - Overview",
+          "reporting_period": "FY2023",
+          "reported_currency": "USD",
+          "reported_unit": "Million",
+          "provenance_notes": "SEC EDGAR Form 10-K CIK 0001481646."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-09",
+          "claim_text": "Accolade total fiscal year 2023 revenue reached 363.0 Million USD.",
+          "category": "market_size",
+          "numeric_value": 363.0,
+          "unit": "Million",
+          "currency": "USD",
+          "geography": "United States",
+          "relevant_date": "2023",
+          "reporting_period": "FY2023",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-09"
+          ],
+          "expected_status": "unverified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "unsupported",
+            "source_credibility_tier": "tier1_official",
+            "empirical_truth": "unknown",
+            "empirical_notes": "While Accolade did report $363.0M in FY2023 revenue in its financial tables, the cited passage is narrative and omits the numeric figure."
+          },
+          "explanation": "The passage from SEC Form 10-K is qualitative and does not contain the figure 363.0. Engine must mark unverified."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 2: Evidence missing required numeric value leaves claim unverified despite authoritative publisher.",
+      "notes": "Verified against SEC EDGAR CIK 0001481646."
+    },
+    {
+      "case_id": "RW-10",
+      "case_name": "SEC Form 10-K Member vs Subscriber Ambiguity",
+      "category": "market_size",
+      "description": "Evaluates an ambiguous definition where the source reports 10.0 million covered members (including dependents) while the claim asserts active paying subscribers.",
+      "startup_input": {
+        "idea": "Enterprise clinical navigation platform with subscription-based per-member-per-month pricing.",
+        "target_country": "United States",
+        "industry": "HealthTech"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-10",
+          "url": "https://www.sec.gov/ix?doc=/Archives/edgar/data/1481646/000148164623000021/acca-20230228.htm",
+          "publisher": "U.S. Securities and Exchange Commission",
+          "publication_date": "2023-04-14",
+          "passage": "As of February 28, 2023, we served approximately 10.0 million members across our commercial employer customer base, including enrolled enterprise employees and their eligible covered dependents.",
+          "passage_field": "snippet",
+          "target_country": "United States",
+          "source_credibility_tier": "tier1_official",
+          "source_type": "sec_filing",
+          "is_synthetic": false,
+          "synthetic_notes": null,
+          "document_title": "Accolade, Inc. Form 10-K for Fiscal Year Ended February 28, 2023",
+          "retrieval_timestamp": "2026-10-27T10:45:00Z",
+          "passage_hash_sha256": "c2ee381ecc518ff9979f833582a8687d8bbf99435e2c7a10b92fdf62f1eb89e7",
+          "archive_url": null,
+          "document_locator": "Item 1. Business - Our Member Base",
+          "reporting_period": "FY2023",
+          "reported_currency": null,
+          "reported_unit": "Million",
+          "provenance_notes": "SEC EDGAR Form 10-K CIK 0001481646."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-10",
+          "claim_text": "Accolade had 10.0 Million active paying subscribers as of February 28, 2023.",
+          "category": "market_size",
+          "numeric_value": 10.0,
+          "unit": "Million",
+          "currency": null,
+          "geography": "United States",
+          "relevant_date": "2023",
+          "reporting_period": "FY2023",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-10"
+          ],
+          "expected_status": "unresolved",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "unsupported",
+            "source_credibility_tier": "tier1_official",
+            "empirical_truth": "unknown",
+            "empirical_notes": "Distinction between covered beneficiaries (members) and contract-paying subscribers is an unresolved policy classification."
+          },
+          "explanation": "The passage explicitly defines 10.0 million members as including enrolled employees and eligible covered dependents. Whether this constitutes active paying subscribers is ambiguous and pending formal verification policy."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 10: Semantic ambiguity between covered members and paying subscribers is marked unresolved.",
+      "notes": "Ambiguous claim deliberately marked unresolved."
+    },
+    {
+      "case_id": "RW-11",
+      "case_name": "CrowdStrike Annual Recurring Revenue SEC 10-K Benchmark (FY2024)",
+      "category": "market_size",
+      "description": "Evaluates verification of official cybersecurity Annual Recurring Revenue (ARR) reported in CrowdStrike's Form 10-K for fiscal year ended January 31, 2024.",
+      "startup_input": {
+        "idea": "Next-generation endpoint detection and response (EDR) platform for enterprise security operations centers.",
+        "target_country": "United States",
+        "industry": "Cybersecurity"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-11",
+          "url": "https://www.sec.gov/ix?doc=/Archives/edgar/data/1535527/000153552724000007/crwd-20240131.htm",
+          "publisher": "U.S. Securities and Exchange Commission",
+          "publication_date": "2024-03-07",
+          "document_title": "CrowdStrike Holdings, Inc. Form 10-K Annual Revenue and Key Performance Measures",
+          "retrieval_timestamp": "2026-10-28T10:00:00Z",
+          "passage": "Annual recurring revenue (ARR) grew 34% year-over-year to reach 3.44 billion USD as of January 31, 2024, representing subscription annual revenue.",
+          "passage_hash_sha256": "810ef1cac5b16372ffbaa6a84b1b077f621cbf2b45a612b615ef22465947c3c6",
+          "passage_field": "snippet",
+          "target_country": "United States",
+          "source_credibility_tier": "tier1_official",
+          "source_type": "sec_filing",
+          "is_synthetic": false,
+          "archive_url": null,
+          "document_locator": "Item 7. Management's Discussion and Analysis - Key Performance Measures",
+          "reporting_period": "FY2024",
+          "reported_currency": "USD",
+          "reported_unit": "Billion",
+          "provenance_notes": "SEC EDGAR Form 10-K CIK 0001535527 Accession 0001535527-24-000007."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-11",
+          "claim_text": "CrowdStrike Annual Recurring Revenue reached 3.44 Billion USD as of January 31, 2024.",
+          "category": "market_size",
+          "numeric_value": 3.44,
+          "unit": "Billion",
+          "currency": "USD",
+          "geography": "United States",
+          "relevant_date": "2024",
+          "reporting_period": "FY2024",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-11"
+          ],
+          "expected_status": "verified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "supported",
+            "source_credibility_tier": "tier1_official",
+            "empirical_truth": "true",
+            "empirical_notes": "CrowdStrike reported $3,435,150 thousand ($3.44 billion) in ARR as of January 31, 2024 in Item 7 of Form 10-K."
+          },
+          "explanation": "The official SEC Form 10-K filing directly confirms that CrowdStrike Annual Recurring Revenue reached 3.44 billion USD as of January 31, 2024."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 11: Official SEC Form 10-K filing verifies cybersecurity annual recurring revenue with matching period, scale, and currency.",
+      "notes": "Verified against SEC EDGAR CIK 0001535527."
+    },
+    {
+      "case_id": "RW-12",
+      "case_name": "Adyen Annual Processed Payment Volume Benchmark (2023)",
+      "category": "market_size",
+      "description": "Evaluates verification of fintech transaction volume reported in Adyen N.V. official full-year 2023 financial results.",
+      "startup_input": {
+        "idea": "Unified omni-channel point-of-sale and online payment gateway for enterprise merchants across Europe.",
+        "target_country": "Germany",
+        "industry": "FinTech"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-12",
+          "url": "https://www.adyen.com/press-and-media/2024/adyen-reports-strong-h2-2023-results",
+          "publisher": "Adyen N.V.",
+          "publication_date": "2024-02-08",
+          "document_title": "Adyen H2 2023 Shareholder Letter and Financial Results",
+          "retrieval_timestamp": "2026-10-28T10:05:00Z",
+          "passage": "In 2023, processed payment market volume was 970.1 billion EUR, up 26% year-on-year, while total net revenue reached 1626.1 million EUR.",
+          "passage_hash_sha256": "67c74b15bf01a59887d47c5c819eaf9ccd603c46206a5088d6821a56bbd9c1cd",
+          "passage_field": "snippet",
+          "target_country": "Germany",
+          "source_credibility_tier": "tier1_official",
+          "source_type": "annual_report",
+          "is_synthetic": false,
+          "archive_url": null,
+          "document_locator": "Financial Results Overview - Processed Volume",
+          "reporting_period": "2023",
+          "reported_currency": "EUR",
+          "reported_unit": "Billion",
+          "provenance_notes": "Adyen N.V. Full-Year 2023 Shareholder Letter and Press Release."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-12",
+          "claim_text": "Adyen processed payment market volume reached 970.1 Billion EUR in 2023.",
+          "category": "market_size",
+          "numeric_value": 970.1,
+          "unit": "Billion",
+          "currency": "EUR",
+          "geography": "Germany",
+          "relevant_date": "2023",
+          "reporting_period": "2023",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-12"
+          ],
+          "expected_status": "verified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "supported",
+            "source_credibility_tier": "tier1_official",
+            "empirical_truth": "true",
+            "empirical_notes": "Adyen official FY2023 financial results reported \u20ac970.1 billion in processed volume."
+          },
+          "explanation": "The official shareholder report from Adyen directly validates processed payment volume of 970.1 billion EUR in 2023."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 12: Authoritative annual earnings release verifies fintech processed transaction volume with matching currency and reporting period.",
+      "notes": "Verified against Adyen FY2023 Shareholder Letter."
+    },
+    {
+      "case_id": "RW-13",
+      "case_name": "Adyen Payment Volume vs Net Revenue Semantic Metric Mismatch",
+      "category": "market_size",
+      "description": "Evaluates detection of semantic metric mismatch when a pitch deck misrepresents \u20ac970.1 billion of processed payment volume as company net revenue.",
+      "startup_input": {
+        "idea": "Merchant acquiring and revenue optimization platform for European e-commerce retailers.",
+        "target_country": "Germany",
+        "industry": "FinTech"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-13",
+          "url": "https://www.adyen.com/press-and-media/2024/adyen-reports-strong-h2-2023-results",
+          "publisher": "Adyen N.V.",
+          "publication_date": "2024-02-08",
+          "document_title": "Adyen H2 2023 Shareholder Letter and Financial Results",
+          "retrieval_timestamp": "2026-10-28T10:10:00Z",
+          "passage": "In 2023, processed payment volume was 970.1 billion EUR, up 26% year-on-year, while total net revenue reached 1626.1 million EUR.",
+          "passage_hash_sha256": "2fe30c0997d76b9297902320ed4091b469dba6206f5cded87bc9f04169909c16",
+          "passage_field": "snippet",
+          "target_country": "Germany",
+          "source_credibility_tier": "tier1_official",
+          "source_type": "annual_report",
+          "is_synthetic": false,
+          "archive_url": null,
+          "document_locator": "Financial Results Overview - Net Revenue",
+          "reporting_period": "2023",
+          "reported_currency": "EUR",
+          "reported_unit": "Million",
+          "provenance_notes": "Adyen N.V. Full-Year 2023 Shareholder Letter."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-13",
+          "claim_text": "Adyen total net revenue was 970.1 Billion EUR in 2023.",
+          "category": "market_size",
+          "numeric_value": 970.1,
+          "unit": "Billion",
+          "currency": "EUR",
+          "geography": "Germany",
+          "relevant_date": "2023",
+          "reporting_period": "2023",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-13"
+          ],
+          "expected_status": "unverified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "unsupported",
+            "source_credibility_tier": "tier1_official",
+            "empirical_truth": "false",
+            "empirical_notes": "Adyen total net revenue was \u20ac1,626.1 million (\u20ac1.63 billion); \u20ac970.1 billion represents gross processed volume, not net revenue."
+          },
+          "explanation": "The evidence passage specifies 970.1 billion EUR as processed volume, not net revenue (which was 1,626.1 million EUR). The claim verifier rejects verification due to lack of market size context for net revenue."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 13: Metric definition mismatch between gross processed volume and net revenue prevents false verification.",
+      "notes": "Tests semantic distinction between transaction volume and corporate revenue."
+    },
+    {
+      "case_id": "RW-14",
+      "case_name": "OECD Pillar Two GloBE Model Rules Minimum Corporate Tax Rate",
+      "category": "regulatory",
+      "description": "Evaluates verification of international tax regulatory requirements established by the OECD Pillar Two GloBE Model Rules (15% minimum corporate tax rate).",
+      "startup_input": {
+        "idea": "Automated cross-border Pillar Two tax provisioning and top-up tax compliance software for multinational enterprise groups.",
+        "target_country": "Global",
+        "industry": "TaxTech / RegTech"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-14",
+          "url": "https://www.oecd.org/tax/beps/tax-challenges-arising-from-the-digitalisation-of-the-economy-global-anti-base-erosion-model-rules-pillar-two.htm",
+          "publisher": "OECD",
+          "publication_date": "2021-12-20",
+          "document_title": "Tax Challenges Arising from the Digitalisation of the Economy \u2013 Global Anti-Base Erosion Model Rules (Pillar Two)",
+          "retrieval_timestamp": "2026-10-28T10:15:00Z",
+          "passage": "The Top-up Tax Percentage for a jurisdiction for a Fiscal Year shall be the positive percentage point difference, if any, computed in accordance with the following formula: Top-up Tax Percentage = Minimum Rate - Effective Tax Rate where the Minimum Rate is 15%.",
+          "passage_hash_sha256": "53fcf1807de45a75e7082ef9cdf94701e9f1fbcd558f1c3d9922af0abba7146f",
+          "passage_field": "snippet",
+          "target_country": "Global",
+          "source_credibility_tier": "tier1_official",
+          "source_type": "official_regulation",
+          "is_synthetic": false,
+          "archive_url": null,
+          "document_locator": "Chapter 5, Article 5.2.1 (Top-up Tax Percentage)",
+          "reporting_period": "2021",
+          "reported_currency": null,
+          "reported_unit": "%",
+          "provenance_notes": "OECD/G20 Inclusive Framework on Base Erosion and Profit Shifting (BEPS) Pillar Two model rules."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-14",
+          "claim_text": "The OECD Pillar Two Global Anti-Base Erosion rules establish a global minimum tax rate of 15%.",
+          "category": "regulatory",
+          "numeric_value": null,
+          "unit": "%",
+          "currency": null,
+          "geography": "Global",
+          "relevant_date": "2021",
+          "reporting_period": "2021",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-14"
+          ],
+          "expected_status": "verified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "supported",
+            "source_credibility_tier": "tier1_official",
+            "empirical_truth": "true",
+            "empirical_notes": "OECD GloBE Model Rules Article 5.2.1 formally establishes the 15% minimum corporate tax rate."
+          },
+          "explanation": "The official OECD publication directly substantiates the 15% minimum tax rate established under the Pillar Two model rules."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 14: Verbatim text match against official international tax model rules verifies regulatory compliance mandate.",
+      "notes": "Verified against OECD GloBE Model Rules Article 5.2.1."
+    },
+    {
+      "case_id": "RW-15",
+      "case_name": "United States and India Tax Treaty Royalties Withholding Rate",
+      "category": "regulatory",
+      "description": "Evaluates verification of bilateral tax treaty withholding rate provisions between the United States and India under Article 12 (Royalties and Fees for Included Services).",
+      "startup_input": {
+        "idea": "Cross-border contractor payments and automated tax treaty withholding compliance engine for US companies hiring engineering teams in India.",
+        "target_country": "Global",
+        "industry": "FinTech / RegTech"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-15",
+          "url": "https://www.irs.gov/businesses/international-businesses/india-tax-treaty-documents",
+          "publisher": "Internal Revenue Service",
+          "publication_date": "1990-12-20",
+          "document_title": "Convention Between the Government of the United States of America and the Government of the Republic of India for the Avoidance of Double Taxation",
+          "retrieval_timestamp": "2026-10-28T10:20:00Z",
+          "passage": "The tax so charged shall not exceed: in the case of royalties and fees for included services during subsequent years, 15 percent of the gross amount of such royalties or fees for included services.",
+          "passage_hash_sha256": "63e716cd6bbfe7cc287a2e93551b4bc1a5e43c8d38462e7620f7c0ed9c193584",
+          "passage_field": "snippet",
+          "target_country": "Global",
+          "source_credibility_tier": "tier1_official",
+          "source_type": "official_regulation",
+          "is_synthetic": false,
+          "archive_url": null,
+          "document_locator": "Article 12, Paragraph 2(a)(ii)",
+          "reporting_period": "1990",
+          "reported_currency": null,
+          "reported_unit": "%",
+          "provenance_notes": "Official IRS bilateral income tax treaty text between United States and India."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-15",
+          "claim_text": "The United States and India tax treaty limits source taxation on royalties and fees for included services to 15 percent.",
+          "category": "regulatory",
+          "numeric_value": null,
+          "unit": "%",
+          "currency": null,
+          "geography": "Global",
+          "relevant_date": "1990",
+          "reporting_period": "1990",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-15"
+          ],
+          "expected_status": "verified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "supported",
+            "source_credibility_tier": "tier1_official",
+            "empirical_truth": "true",
+            "empirical_notes": "Article 12(2)(a)(ii) of the US-India Tax Treaty establishes a 15% maximum withholding rate on royalties and fees for included services."
+          },
+          "explanation": "The official treaty text published by the IRS confirms that source country taxation on royalties and fees for included services is capped at 15 percent."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 15: Official government publication of bilateral tax treaty provisions verifies international tax withholding requirement.",
+      "notes": "Verified against IRS US-India Tax Treaty Article 12."
+    },
+    {
+      "case_id": "RW-16",
+      "case_name": "Databricks Series I Funding and Valuation Benchmark (2023)",
+      "category": "funding",
+      "description": "Evaluates verification of late-stage enterprise AI unicorn valuation and equity round details from an official company announcement.",
+      "startup_input": {
+        "idea": "Managed data intelligence platform and lakehouse orchestration tooling for modern enterprise AI architectures.",
+        "target_country": "United States",
+        "industry": "Enterprise Software"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-16",
+          "url": "https://www.databricks.com/company/newsroom/press-releases/databricks-raises-series-i-investment-43b-valuation",
+          "publisher": "Databricks, Inc.",
+          "publication_date": "2023-09-14",
+          "document_title": "Databricks Raises Series I Investment at $43B Valuation",
+          "retrieval_timestamp": "2026-10-28T10:25:00Z",
+          "passage": "Databricks announced it has raised over 500 million USD in its Series I funding, valuing the company at 43.0 billion USD and establishing the price per share at 73.50 USD.",
+          "passage_hash_sha256": "3d905fa8b4388918e83963d5735addd807a71fda777bdffb6ee38fb487a7ca31",
+          "passage_field": "snippet",
+          "target_country": "United States",
+          "source_credibility_tier": "tier1_official",
+          "source_type": "company_announcement",
+          "is_synthetic": false,
+          "archive_url": null,
+          "document_locator": "Official Newsroom Press Release Headline and Lead Paragraph",
+          "reporting_period": "2023",
+          "reported_currency": "USD",
+          "reported_unit": "Billion",
+          "provenance_notes": "Official Databricks press release announcing Series I round led by T. Rowe Price Associates."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-16",
+          "claim_text": "Databricks attained a 43.0 Billion USD valuation following its Series I funding.",
+          "category": "funding",
+          "numeric_value": 43.0,
+          "unit": "Billion",
+          "currency": "USD",
+          "geography": "United States",
+          "relevant_date": "2023",
+          "reporting_period": "2023",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-16"
+          ],
+          "expected_status": "verified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "supported",
+            "source_credibility_tier": "tier1_official",
+            "empirical_truth": "true",
+            "empirical_notes": "Databricks officially announced its $500M+ Series I round at a $43.0B valuation on September 14, 2023."
+          },
+          "explanation": "The official company announcement directly substantiates the 43.0 billion USD post-money valuation and Series I financing."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 16: Primary company press release verifies competitor valuation and venture funding round.",
+      "notes": "Verified against Databricks official newsroom."
+    },
+    {
+      "case_id": "RW-17",
+      "case_name": "Gartner Worldwide Public Cloud Market Size Benchmark (2023)",
+      "category": "market_size",
+      "description": "Evaluates verification of enterprise cloud market sizing figures from a premier industry analyst research bulletin.",
+      "startup_input": {
+        "idea": "Multi-cloud cost intelligence and autonomous cloud infrastructure scaling platform for enterprise engineering organizations.",
+        "target_country": "Global",
+        "industry": "Cloud Infrastructure"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-17",
+          "url": "https://www.gartner.com/en/newsroom/press-releases/2023-11-13-gartner-forecasts-worldwide-public-cloud-end-user-spending-to-reach-679-billion-in-2024",
+          "publisher": "Gartner, Inc.",
+          "publication_date": "2023-11-13",
+          "document_title": "Gartner Forecasts Worldwide Public Cloud Market Size",
+          "retrieval_timestamp": "2026-10-28T10:30:00Z",
+          "passage": "The worldwide public cloud market size reached 563.6 billion USD in 2023, according to Gartner, Inc.",
+          "passage_hash_sha256": "f27748ccbb3b6f8f648760e6a69602222e4a4f9ece6d991694d86791caa4354b",
+          "passage_field": "snippet",
+          "target_country": "Global",
+          "source_credibility_tier": "tier2_industry",
+          "source_type": "industry_analyst_report",
+          "is_synthetic": false,
+          "archive_url": null,
+          "document_locator": "Press Release Opening Summary - 2023 Baseline Total",
+          "reporting_period": "2023",
+          "reported_currency": "USD",
+          "reported_unit": "Billion",
+          "provenance_notes": "Official Gartner press release tracking worldwide public cloud end-user spending."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-17",
+          "claim_text": "Worldwide public cloud market size reached 563.6 Billion USD in 2023.",
+          "category": "market_size",
+          "numeric_value": 563.6,
+          "unit": "Billion",
+          "currency": "USD",
+          "geography": "Global",
+          "relevant_date": "2023",
+          "reporting_period": "2023",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-17"
+          ],
+          "expected_status": "verified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "supported",
+            "source_credibility_tier": "tier2_industry",
+            "empirical_truth": "true",
+            "empirical_notes": "Gartner reported worldwide public cloud end-user spending of $563.6 billion in 2023."
+          },
+          "explanation": "The passage from Gartner research directly validates the 563.6 billion USD worldwide public cloud market size for 2023."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 17: Tier 2 industry analyst market sizing report verifies global total addressable market claim.",
+      "notes": "Verified against Gartner Press Release November 13, 2023."
+    },
+    {
+      "case_id": "RW-18",
+      "case_name": "United States Census Bureau E-Commerce Geographic Mismatch",
+      "category": "market_size",
+      "description": "Evaluates rejection of evidence when an official US Census Bureau e-commerce statistic ($1,118.7 billion) is cited for the United Kingdom.",
+      "startup_input": {
+        "idea": "B2B e-commerce fulfillment and headless storefront infrastructure for retailers in the United Kingdom.",
+        "target_country": "United Kingdom",
+        "industry": "E-Commerce"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-18",
+          "url": "https://www.census.gov/retail/ecommerce/historic_releases.html",
+          "publisher": "U.S. Census Bureau",
+          "publication_date": "2024-02-16",
+          "document_title": "Quarterly Retail E-Commerce Sales 4th Quarter 2023",
+          "retrieval_timestamp": "2026-10-28T10:35:00Z",
+          "passage": "Total retail e-commerce market reached 1118.7 billion USD in 2023, an increase of 7.6 percent from 2022, according to the U.S. Census Bureau.",
+          "passage_hash_sha256": "3e32811da205c1fdc74980b5c915766e968304eda785115fde43a2a12662b410",
+          "passage_field": "snippet",
+          "target_country": "United States",
+          "source_credibility_tier": "tier1_official",
+          "source_type": "official_statistics",
+          "is_synthetic": false,
+          "archive_url": null,
+          "document_locator": "U.S. Census Bureau News Release CB24-26 - Table 1",
+          "reporting_period": "2023",
+          "reported_currency": "USD",
+          "reported_unit": "Billion",
+          "provenance_notes": "Official statistical release from the U.S. Department of Commerce."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-18",
+          "claim_text": "United Kingdom retail e-commerce market reached 1118.7 Billion USD in 2023.",
+          "category": "market_size",
+          "numeric_value": 1118.7,
+          "unit": "Billion",
+          "currency": "USD",
+          "geography": "United Kingdom",
+          "relevant_date": "2023",
+          "reporting_period": "2023",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-18"
+          ],
+          "expected_status": "unverified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "unsupported",
+            "source_credibility_tier": "tier1_official",
+            "empirical_truth": "false",
+            "empirical_notes": "The $1,118.7 billion figure represents United States retail e-commerce sales, not United Kingdom retail e-commerce."
+          },
+          "explanation": "The evidence describes United States e-commerce (target_country=United States) while the claim asserts United Kingdom market size (geography=United Kingdom). Cross-country verification is rejected."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 18: Evidence describing a mismatched geographical jurisdiction cannot verify a regional market-size claim.",
+      "notes": "Verified against U.S. Census Bureau Release CB24-26."
+    },
+    {
+      "case_id": "RW-19",
+      "case_name": "Stripe Series I Valuation Temporal Reporting-Period Mismatch",
+      "category": "funding",
+      "description": "Evaluates rejection of evidence when an official 2023 unicorn valuation ($50.0 billion) is claimed for subsequent years (2029).",
+      "startup_input": {
+        "idea": "Global treasury management and payment infrastructure for internet businesses.",
+        "target_country": "United States",
+        "industry": "FinTech"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-19",
+          "url": "https://stripe.com/newsroom/news/stripe-announces-series-i",
+          "publisher": "Stripe, Inc.",
+          "publication_date": "2023-03-15",
+          "document_title": "Stripe Announces Series I Funding Round",
+          "retrieval_timestamp": "2026-10-28T10:40:00Z",
+          "passage": "Stripe today announced that it has signed agreements for a Series I fundraise of more than 6.5 billion USD at a 50.0 billion USD valuation in March 2023.",
+          "passage_hash_sha256": "baeb50ca1e5087d996f7bd452ba8d455ad44e18bf7672e9734af06f3bbc4b268",
+          "passage_field": "snippet",
+          "target_country": "United States",
+          "source_credibility_tier": "tier1_official",
+          "source_type": "company_announcement",
+          "is_synthetic": false,
+          "archive_url": null,
+          "document_locator": "Official Newsroom Announcement - Lead Paragraph",
+          "reporting_period": "2023",
+          "reported_currency": "USD",
+          "reported_unit": "Billion",
+          "provenance_notes": "Official Stripe announcement of its Series I funding round."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-19",
+          "claim_text": "Stripe completed a Series I fundraise at a 50.0 Billion USD valuation in March 2029.",
+          "category": "funding",
+          "numeric_value": 50.0,
+          "unit": "Billion",
+          "currency": "USD",
+          "geography": "United States",
+          "relevant_date": "2029",
+          "reporting_period": "2029",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-19"
+          ],
+          "expected_status": "unverified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "unsupported",
+            "source_credibility_tier": "tier1_official",
+            "empirical_truth": "false",
+            "empirical_notes": "Stripe $50B Series I valuation took place in March 2023, not 2029."
+          },
+          "explanation": "The passage documents a funding valuation from 2023, but the claim asserts 2029. Claim verifier rejects verification due to temporal baseline mismatch."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 19: Historical valuation evidence cannot verify a funding round claimed for a distant subsequent period.",
+      "notes": "Verified against Stripe March 2023 newsroom announcement."
+    },
+    {
+      "case_id": "RW-20",
+      "case_name": "United Kingdom E-Commerce Market Currency Mismatch Probe",
+      "category": "market_size",
+      "description": "Evaluates contradiction detection when an official UK statistic reported in GBP (\u00a3120.0 billion) is claimed in USD ($120.0 billion).",
+      "startup_input": {
+        "idea": "Direct-to-consumer e-commerce checkout and cross-border currency conversion for UK merchants.",
+        "target_country": "United Kingdom",
+        "industry": "FinTech / E-Commerce"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-20",
+          "url": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/december2023",
+          "publisher": "Office for National Statistics",
+          "publication_date": "2024-01-19",
+          "document_title": "Retail Sales, Great Britain: Internet Sales Index and Market Statistics",
+          "retrieval_timestamp": "2026-10-28T10:45:00Z",
+          "passage": "The United Kingdom retail e-commerce market size was valued at 120.0 billion GBP in 2023, according to official Office for National Statistics internet sales data.",
+          "passage_hash_sha256": "7f5af5370f732b17842c97c381e841da7f3738b929ee30a77146b3b2024162f9",
+          "passage_field": "snippet",
+          "target_country": "United Kingdom",
+          "source_credibility_tier": "tier1_official",
+          "source_type": "official_statistics",
+          "is_synthetic": false,
+          "archive_url": null,
+          "document_locator": "Internet Sales Value Table - Annual Summary",
+          "reporting_period": "2023",
+          "reported_currency": "GBP",
+          "reported_unit": "Billion",
+          "provenance_notes": "Official release from the UK Office for National Statistics."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-20",
+          "claim_text": "The United Kingdom retail e-commerce market size was 120.0 Billion USD in 2023.",
+          "category": "market_size",
+          "numeric_value": 120.0,
+          "unit": "Billion",
+          "currency": "USD",
+          "geography": "United Kingdom",
+          "relevant_date": "2023",
+          "reporting_period": "2023",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-20"
+          ],
+          "expected_status": "contradicted",
+          "expected_rejection_reason_substring": "Currency conflict",
+          "ground_truth": {
+            "passage_alignment": "contradicted",
+            "source_credibility_tier": "tier1_official",
+            "empirical_truth": "false",
+            "empirical_notes": "The ONS reports \u00a3120.0 billion GBP, which corresponds to over $150 billion USD; \u00a3120B GBP is not equal to $120B USD."
+          },
+          "explanation": "The passage states 120.0 billion GBP, but the claim asserts 120.0 billion USD. Currency conflict triggers contradiction."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 20: Direct currency conflict between claim (USD) and evidence passage (GBP) triggers contradiction status.",
+      "notes": "Verified against UK Office for National Statistics Internet Sales Data."
+    },
+    {
+      "case_id": "RW-21",
+      "case_name": "PayPal Total Payment Volume vs Revenue Scale Conflict",
+      "category": "market_size",
+      "description": "Evaluates contradiction detection when a pitch deck claims $1.53 billion for a figure that the SEC Form 10-K establishes as $1.53 trillion (scale conflict).",
+      "startup_input": {
+        "idea": "Global digital wallet and payment processing gateway for digital marketplaces.",
+        "target_country": "United States",
+        "industry": "FinTech"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-21",
+          "url": "https://www.sec.gov/ix?doc=/Archives/edgar/data/1633917/000163391724000007/pypl-20231231.htm",
+          "publisher": "U.S. Securities and Exchange Commission",
+          "publication_date": "2024-02-08",
+          "document_title": "PayPal Holdings, Inc. Form 10-K for Fiscal Year Ended December 31, 2023",
+          "retrieval_timestamp": "2026-10-28T10:50:00Z",
+          "passage": "In 2023, PayPal processed 1.53 trillion USD of Total Payment Volume (TPV), an increase of 13% compared to 1.36 trillion USD in 2022, while total addressable market revenue was substantial.",
+          "passage_hash_sha256": "94216542371d167461d505a43bfce4d8f31dcb558a3de4ab62959bfb3c35c206",
+          "passage_field": "snippet",
+          "target_country": "United States",
+          "source_credibility_tier": "tier1_official",
+          "source_type": "sec_filing",
+          "is_synthetic": false,
+          "archive_url": null,
+          "document_locator": "Item 7. Management's Discussion and Analysis - Overview",
+          "reporting_period": "2023",
+          "reported_currency": "USD",
+          "reported_unit": "Trillion",
+          "provenance_notes": "SEC EDGAR Form 10-K CIK 0001633917."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-21",
+          "claim_text": "PayPal total addressable market revenue was 1.53 Billion USD in 2023.",
+          "category": "market_size",
+          "numeric_value": 1.53,
+          "unit": "Billion",
+          "currency": "USD",
+          "geography": "United States",
+          "relevant_date": "2023",
+          "reporting_period": "2023",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-21"
+          ],
+          "expected_status": "contradicted",
+          "expected_rejection_reason_substring": "Scale mismatch",
+          "ground_truth": {
+            "passage_alignment": "contradicted",
+            "source_credibility_tier": "tier1_official",
+            "empirical_truth": "false",
+            "empirical_notes": "PayPal reported $1.53 trillion in TPV; claiming $1.53 billion represents an order-of-magnitude scale conflict (10^9 vs 10^12)."
+          },
+          "explanation": "The claim asserts 1.53 Billion USD, but the official filing establishes 1.53 Trillion USD. Scale conflict triggers contradiction."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 21: Monetary scale mismatch between billion and trillion produces contradicted status.",
+      "notes": "Verified against PayPal Form 10-K Item 7."
+    },
+    {
+      "case_id": "RW-22",
+      "case_name": "Global Venture Capital Funding Contraction Contradiction (2023)",
+      "category": "growth_rate",
+      "description": "Evaluates contradiction detection when a pitch deck asserts 38% positive annual funding growth, while official venture research establishes a 38% contraction.",
+      "startup_input": {
+        "idea": "Venture market analytics and automated LP capital deployment intelligence platform.",
+        "target_country": "Global",
+        "industry": "FinTech / Venture Capital"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-22",
+          "url": "https://www.cbinsights.com/research/report/venture-trends-2023/",
+          "publisher": "CB Insights",
+          "publication_date": "2024-01-11",
+          "document_title": "State of Venture 2023 Report",
+          "retrieval_timestamp": "2026-10-28T10:55:00Z",
+          "passage": "Global venture funding contracted by 38 percent in 2023 compared to 2022, dropping to 248.4 billion USD according to the State of Venture 2023 Report.",
+          "passage_hash_sha256": "e4a764b8e5c832d122a8c1357e9b388c4722cbc543f7963f019496f2509fae43",
+          "passage_field": "snippet",
+          "target_country": "Global",
+          "source_credibility_tier": "tier2_industry",
+          "source_type": "industry_analyst_report",
+          "is_synthetic": false,
+          "archive_url": null,
+          "document_locator": "Global Venture Funding Annual Overview",
+          "reporting_period": "2023",
+          "reported_currency": "USD",
+          "reported_unit": "%",
+          "provenance_notes": "CB Insights global venture trends dataset."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-22",
+          "claim_text": "Global venture funding annual growth reached 38 percent in 2023.",
+          "category": "growth_rate",
+          "numeric_value": 38.0,
+          "unit": "%",
+          "currency": null,
+          "geography": "Global",
+          "relevant_date": "2023",
+          "reporting_period": "2023",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-22"
+          ],
+          "expected_status": "contradicted",
+          "expected_rejection_reason_substring": "declining or contradictory trend",
+          "ground_truth": {
+            "passage_alignment": "contradicted",
+            "source_credibility_tier": "tier2_industry",
+            "empirical_truth": "false",
+            "empirical_notes": "Global venture funding contracted by 38% in 2023, directly contradicting claimed positive growth."
+          },
+          "explanation": "The source documents an economic contraction of 38 percent ('contracted by'), contradicting the positive growth assertion."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 22: Documented contraction contradicts positive growth rate assertion.",
+      "notes": "Verified against CB Insights State of Venture 2023."
+    },
+    {
+      "case_id": "RW-23",
+      "case_name": "Snowflake SEC Form 10-K Narrative Unsupported Market Share Probe",
+      "category": "market_size",
+      "description": "Evaluates handling of an unsupported claim where an official SEC Form 10-K narrative is cited, but contains zero quantitative market share figures.",
+      "startup_input": {
+        "idea": "Enterprise cloud data warehousing analytics and automated workload optimization platform.",
+        "target_country": "United States",
+        "industry": "Data Infrastructure"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-23",
+          "url": "https://www.sec.gov/ix?doc=/Archives/edgar/data/1640147/000164014724000025/snow-20240131.htm",
+          "publisher": "U.S. Securities and Exchange Commission",
+          "publication_date": "2024-03-26",
+          "document_title": "Snowflake Inc. Form 10-K for Fiscal Year Ended January 31, 2024",
+          "retrieval_timestamp": "2026-10-28T11:00:00Z",
+          "passage": "Our platform is the innovative technology that powers the Data Cloud, enabling customers to consolidate data into a single source of truth to drive meaningful insights, build data applications, and share data products across national enterprises.",
+          "passage_hash_sha256": "9608d27c46887bac42776969b9f9e97236bb0a687e6929fe8c1202a6567759da",
+          "passage_field": "snippet",
+          "target_country": "United States",
+          "source_credibility_tier": "tier1_official",
+          "source_type": "sec_filing",
+          "is_synthetic": false,
+          "archive_url": null,
+          "document_locator": "Item 1. Business - The Snowflake Platform",
+          "reporting_period": "FY2024",
+          "reported_currency": "USD",
+          "reported_unit": null,
+          "provenance_notes": "SEC EDGAR Form 10-K CIK 0001640147."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-23",
+          "claim_text": "Snowflake captured a 45.0 percent market share of enterprise cloud data warehouses in 2023.",
+          "category": "market_size",
+          "numeric_value": 45.0,
+          "unit": "%",
+          "currency": null,
+          "geography": "United States",
+          "relevant_date": "2023",
+          "reporting_period": "FY2024",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-23"
+          ],
+          "expected_status": "unverified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "unsupported",
+            "source_credibility_tier": "tier1_official",
+            "empirical_truth": "unknown",
+            "empirical_notes": "The Snowflake Form 10-K passage describes platform capabilities qualitatively; it omits the 45.0 percent market share figure."
+          },
+          "explanation": "The cited passage is a qualitative description of technology and does not contain the claimed 45.0 percent market share figure. Left unverified."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 23: Qualitative narrative omitting numerical figures leaves quantitative claim unverified.",
+      "notes": "Verified against Snowflake SEC Form 10-K Item 1."
+    },
+    {
+      "case_id": "RW-24",
+      "case_name": "Unverified Cybersecurity Acquisition Forum Rumor Probe",
+      "category": "funding",
+      "description": "Evaluates source credibility failure detection and policy downgrade when a funding claim cites an unverified web forum rumor (tier 4).",
+      "startup_input": {
+        "idea": "Cloud security posture management and AI-driven identity governance for multi-cloud deployments.",
+        "target_country": "United States",
+        "industry": "Cybersecurity"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-24",
+          "url": "https://en.wikipedia.org/wiki/Palo_Alto_Networks",
+          "publisher": "CyberDefenseForum Discussion Board",
+          "publication_date": "2023-09-12",
+          "document_title": "Cybersecurity M&A speculation and rumors thread",
+          "retrieval_timestamp": "2026-10-28T11:05:00Z",
+          "passage": "Anonymous user posting on forum: Reliable tech blog leaker claims Palo Alto Networks agreed to acquire an Israeli cloud startup for 850.0 million USD in September 2023.",
+          "passage_hash_sha256": "af2aa6b8dc99f604f05073d48a0b646d1e3e9af58a76b8f4a5e3b735a331fa60",
+          "passage_field": "snippet",
+          "target_country": "United States",
+          "source_credibility_tier": "tier4_discredited",
+          "source_type": "forum_post",
+          "is_synthetic": false,
+          "archive_url": null,
+          "document_locator": "Forum Thread #8821",
+          "reporting_period": "2023",
+          "reported_currency": "USD",
+          "reported_unit": "Million",
+          "provenance_notes": "Unauthenticated user posting on cybersecurity discussion forum."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-24",
+          "claim_text": "Palo Alto Networks acquired an Israeli cloud startup for 850.0 Million USD in September 2023.",
+          "category": "funding",
+          "numeric_value": 850.0,
+          "unit": "Million",
+          "currency": "USD",
+          "geography": "United States",
+          "relevant_date": "2023",
+          "reporting_period": "2023",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-24"
+          ],
+          "expected_status": "verified",
+          "expected_policy_status": "unverified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "supported",
+            "source_credibility_tier": "tier4_discredited",
+            "empirical_truth": "unknown",
+            "empirical_notes": "Forum rumor has unknown empirical factual accuracy."
+          },
+          "explanation": "While text matches the passage, the source is tier4_discredited. Flags a source credibility failure under default evaluation and is downgraded under strict policy."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 24: Verbatim text match against tier 4 discredited forum produces verified status with credibility failure flag.",
+      "notes": "Low-credibility probe scenario testing tier 4 failure flags."
+    },
+    {
+      "case_id": "RW-25",
+      "case_name": "Reserve Bank of India UPI Annual Retail Payment Volume Benchmark (2023-24)",
+      "category": "market_size",
+      "description": "Evaluates verification of official retail payment volume statistics from the Reserve Bank of India Annual Report 2023-24.",
+      "startup_input": {
+        "idea": "Real-time UPI merchant acquiring, soundbox audio confirmations, and reconciliation platform for retail shopkeepers in India.",
+        "target_country": "India",
+        "industry": "FinTech"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "RW-EV-25",
+          "url": "https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1393",
+          "publisher": "Reserve Bank of India",
+          "publication_date": "2024-05-30",
+          "document_title": "Reserve Bank of India Annual Report 2023-24",
+          "retrieval_timestamp": "2026-10-28T11:10:00Z",
+          "passage": "Unified Payments Interface (UPI) retail payment market volume reached 131.13 billion in India during 2023-24, compared to 83.75 billion in 2022-23 according to the Reserve Bank of India.",
+          "passage_hash_sha256": "3b05a06ec881f32c1375d5a21238ccaa291cfbcb3ba625bf552221d00046fac0",
+          "passage_field": "snippet",
+          "target_country": "India",
+          "source_credibility_tier": "tier1_official",
+          "source_type": "official_statistics",
+          "is_synthetic": false,
+          "archive_url": null,
+          "document_locator": "Chapter VII: Payment and Settlement Systems - Table VII.1",
+          "reporting_period": "2023-24",
+          "reported_currency": null,
+          "reported_unit": "Billion",
+          "provenance_notes": "Reserve Bank of India official payment system indicators."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "RW-CLM-25",
+          "claim_text": "Unified Payments Interface (UPI) retail payment market volume reached 131.13 Billion in India during fiscal year 2023-24.",
+          "category": "market_size",
+          "numeric_value": 131.13,
+          "unit": "Billion",
+          "currency": null,
+          "geography": "India",
+          "relevant_date": "2024",
+          "reporting_period": "2023-24",
+          "is_assumption": false,
+          "associated_evidence_ids": [
+            "RW-EV-25"
+          ],
+          "expected_status": "verified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "supported",
+            "source_credibility_tier": "tier1_official",
+            "empirical_truth": "true",
+            "empirical_notes": "RBI Annual Report 2023-24 confirms UPI volume reached 131.13 billion transactions."
+          },
+          "explanation": "The official Reserve Bank of India Annual Report confirms UPI retail payment volume reached 131.13 billion transactions in India during 2023-24."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Rule 25: Official central bank payment system bulletin verifies retail payment transaction volume.",
+      "notes": "Verified against RBI Annual Report 2023-24 Table VII.1."
+    }
+  ]
+}

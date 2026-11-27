@@ -1,0 +1,106 @@
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+    darkMode: ["class"],
+    content: [
+        "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
+        "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
+        "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    ],
+    theme: {
+        extend: {
+            colors: {
+                vora: {
+                    50: "#faf5ff",
+                    100: "#f3e8ff",
+                    200: "#e9d5ff",
+                    300: "#d8b4fe",
+                    400: "#c084fc",
+                    500: "#a855f7",
+                    600: "#9333ea",
+                    700: "#7c3aed",
+                    800: "#6d28d9",
+                    900: "#5b21b6",
+                    950: "#2e1065",
+                },
+                sunset: {
+                    obsidian: "#070611",
+                    deep: "#100B20",
+                    surface: "#100B20",
+                    lavender: "#B77AFF",
+                    purple: "#8B5CF6",
+                    pink: "#F2A2E8",
+                    peach: "#FFC6B7",
+                    textPrimaryDark: "#F8F4FF",
+                    textSecondaryDark: "#C5B9D8",
+                    lightBg: "#FBF8FF",
+                    lightSubtle: "#F1E9FC",
+                    lightBorder: "#E5D8F8",
+                    lightPrimary: "#8B5CF6",
+                    lightDeep: "#7043AC",
+                    lightLilac: "#DCCAF5",
+                    lightPink: "#F1B6D9",
+                    lightPeach: "#FFD4AE",
+                    textPrimaryLight: "#241735",
+                    textSecondaryLight: "#665A75",
+                },
+                // Semantic token aliases — resolved at runtime via CSS variables
+                canvas: "var(--color-canvas)",
+                surface: "var(--color-surface)",
+                border: "var(--color-border)",
+                accent: "var(--color-accent)",
+                // shadcn/radix compat
+                background: "hsl(var(--background))",
+                foreground: "hsl(var(--foreground))",
+                card: "hsl(var(--card))",
+                "card-foreground": "hsl(var(--card-foreground))",
+                popover: "hsl(var(--popover))",
+                "popover-foreground": "hsl(var(--popover-foreground))",
+                primary: "hsl(var(--primary))",
+                "primary-foreground": "hsl(var(--primary-foreground))",
+                secondary: "hsl(var(--secondary))",
+                "secondary-foreground": "hsl(var(--secondary-foreground))",
+                muted: "hsl(var(--muted))",
+                "muted-foreground": "hsl(var(--muted-foreground))",
+                destructive: "hsl(var(--destructive))",
+                "destructive-foreground": "hsl(var(--destructive-foreground))",
+                input: "hsl(var(--input))",
+                ring: "hsl(var(--ring))",
+            },
+            borderRadius: {
+                lg: "var(--radius)",
+                md: "calc(var(--radius) - 2px)",
+                sm: "calc(var(--radius) - 4px)",
+            },
+            fontFamily: {
+                sans: ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
+                serif: ["Playfair Display", "Georgia", "serif"],
+                editorial: ["Playfair Display", "Georgia", "serif"],
+                mono: ["JetBrains Mono", "monospace"],
+            },
+            animation: {
+                "fade-in": "fadeIn 0.5s ease-out",
+                "slide-up": "slideUp 0.4s ease-out",
+                "spin-slow": "spin 3s linear infinite",
+                "pulse-glow": "pulseGlow 4s ease-in-out infinite",
+                "float-slow": "float 6s ease-in-out infinite",
+            },
+            keyframes: {
+                fadeIn: { "0%": { opacity: "0" }, "100%": { opacity: "1" } },
+                slideUp: { "0%": { opacity: "0", transform: "translateY(20px)" }, "100%": { opacity: "1", transform: "translateY(0)" } },
+                pulseGlow: {
+                    "0%, 100%": { opacity: "0.4", transform: "scale(1)" },
+                    "50%": { opacity: "0.75", transform: "scale(1.05)" },
+                },
+                float: {
+                    "0%, 100%": { transform: "translateY(0px)" },
+                    "50%": { transform: "translateY(-8px)" },
+                },
+            },
+            backgroundSize: { "300%": "300%" },
+        },
+    },
+    plugins: [],
+};
+
+export default config;

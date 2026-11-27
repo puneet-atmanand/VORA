@@ -1,0 +1,60 @@
+﻿# Dependencies
+node_modules/
+venv/
+.venv/
+env/
+backend/venv/
+
+# Python cache & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Next.js / Frontend build outputs
+.next/
+out/
+build/
+*.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# Logs & temporary debug/output files
+*.log
+*.jsonl
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+backend/out.txt
+backend/out.err
+backend/debug_out.txt
+backend/company_size_output*.txt
+backend/uvicorn_log.txt
+backend/models_list.txt
+frontend/out*.html
+frontend/out.txt
+frontend/ports.txt
+frontend/temp*.txt
+
+# Local vector DB caches & generated binary renders
+backend/chroma_db/
+backend/faiss_db/
+backend/pdf_renders/
+backend/pptx_renders/
+backend/blank.pptx
+backend/test_deck.pptx
+backend/sample_report.pdf
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

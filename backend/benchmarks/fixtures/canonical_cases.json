@@ -1,0 +1,530 @@
+{
+  "dataset_name": "VORA Canonical Benchmark Dataset",
+  "version": "1.0.0",
+  "description": "Standardized offline evaluation benchmark covering 10 canonical startup validation scenarios across passage alignment, source credibility, and empirical truth dimensions.",
+  "created_at": "2026-10-27T16:00:00Z",
+  "cases": [
+    {
+      "case_id": "TC-01",
+      "case_name": "Adequately Supported Market Size Claim",
+      "category": "adequately_supported",
+      "description": "A startup asserting a $45B global TAM supported by a credible, matching industry research report snippet.",
+      "startup_input": {
+        "startup_name": "TutorAI",
+        "idea": "Conversational AI voice tutor providing personalized homework help for K-12 students.",
+        "industry": "EdTech",
+        "target_customers": "K-12 students and parents",
+        "target_country": "Global",
+        "business_model": "Subscription"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "ev_tc01_tam",
+          "url": "https://synthetic-fixtures.vora.internal/edtech-census-2026",
+          "publisher": "synthetic-fixtures.vora.internal",
+          "publication_date": "2026-01-15",
+          "passage": "The total addressable market (TAM) for EdTech reached $45 billion in 2026 with strong worldwide expansion.",
+          "passage_field": "snippet",
+          "target_country": "Global",
+          "source_credibility_tier": "tier2_industry",
+          "source_type": "search_result",
+          "is_synthetic": true,
+          "synthetic_notes": "Synthetic benchmark fixture representing an aligned market sizing publication."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "clm_tc01_tam",
+          "claim_text": "Total Addressable Market (TAM): $45B in 2026",
+          "category": "market_size",
+          "numeric_value": 45000000000.0,
+          "unit": "Billion",
+          "currency": "USD",
+          "geography": "Global",
+          "relevant_date": "2026",
+          "is_assumption": false,
+          "associated_evidence_ids": ["ev_tc01_tam"],
+          "expected_status": "verified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "supported",
+            "source_credibility_tier": "tier2_industry",
+            "empirical_truth": "unknown",
+            "empirical_notes": "Passage text directly supports the claim. Physical ground-truth value is unknown."
+          },
+          "explanation": "Claim matches evidence on metric, magnitude ($45B), currency (USD), geography (Global), and target year (2026)."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Verified status requires metric, numeric value, scale, currency, geography, and date to match between claim and evidence passage."
+    },
+    {
+      "case_id": "TC-02",
+      "case_name": "Unsupported Numeric Market Claim",
+      "category": "unsupported_numeric",
+      "description": "A startup asserting a $120B TAM where collected evidence discusses the topic but omits the asserted figure.",
+      "startup_input": {
+        "startup_name": "CardioVision",
+        "idea": "AI-powered ultrasound analysis for early detection of pediatric heart anomalies.",
+        "industry": "HealthTech",
+        "target_customers": "Hospitals and pediatric cardiology clinics",
+        "target_country": "Global",
+        "business_model": "SaaS per scan"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "ev_tc02_tam",
+          "url": "https://synthetic-fixtures.vora.internal/cardio-ai-overview",
+          "publisher": "synthetic-fixtures.vora.internal",
+          "publication_date": "2026-02-10",
+          "passage": "Cardiovascular AI diagnostics adoption is accelerating rapidly across hospital networks globally with significant clinical demand.",
+          "passage_field": "snippet",
+          "target_country": "Global",
+          "source_credibility_tier": "tier2_industry",
+          "source_type": "search_result",
+          "is_synthetic": true,
+          "synthetic_notes": "Synthetic benchmark fixture lacking any numeric market valuation."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "clm_tc02_tam",
+          "claim_text": "Total Addressable Market (TAM): $120B in 2026",
+          "category": "market_size",
+          "numeric_value": 120000000000.0,
+          "unit": "Billion",
+          "currency": "USD",
+          "geography": "Global",
+          "relevant_date": "2026",
+          "is_assumption": false,
+          "associated_evidence_ids": ["ev_tc02_tam"],
+          "expected_status": "unverified",
+          "expected_rejection_reason_substring": "Numeric value 120",
+          "ground_truth": {
+            "passage_alignment": "unsupported",
+            "source_credibility_tier": "tier2_industry",
+            "empirical_truth": "unknown",
+            "empirical_notes": "Evidence passage omits numeric valuation completely; claim is unsupported by cited source."
+          },
+          "explanation": "Topic discussion without numeric figures cannot verify a numeric market size claim."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "A numeric claim must fail verification if the asserted number does not appear in the evidence passage."
+    },
+    {
+      "case_id": "TC-03",
+      "case_name": "Contradictory Evidence with Sector Contraction",
+      "category": "contradictory_evidence",
+      "description": "A startup asserting a $35B TAM where evidence reports a sharp 50% drop down from $35B benchmarks.",
+      "startup_input": {
+        "startup_name": "CreditFlow",
+        "idea": "Automated micro-lending credit scoring engine for unbanked small businesses.",
+        "industry": "FinTech",
+        "target_customers": "Small merchants and micro-finance institutions",
+        "target_country": "Global",
+        "business_model": "Transaction fee"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "ev_tc03_tam",
+          "url": "https://synthetic-fixtures.vora.internal/microfinance-crash-2026",
+          "publisher": "synthetic-fixtures.vora.internal",
+          "publication_date": "2026-03-01",
+          "passage": "Total addressable market for micro-lending experienced a sharp contraction of 50% down from $35 billion benchmarks.",
+          "passage_field": "snippet",
+          "target_country": "Global",
+          "source_credibility_tier": "tier2_industry",
+          "source_type": "search_result",
+          "is_synthetic": true,
+          "synthetic_notes": "Synthetic benchmark fixture asserting market collapse down from historical baseline."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "clm_tc03_tam",
+          "claim_text": "Total Addressable Market (TAM): $35B in 2026",
+          "category": "market_size",
+          "numeric_value": 35000000000.0,
+          "unit": "Billion",
+          "currency": "USD",
+          "geography": "Global",
+          "relevant_date": "2026",
+          "is_assumption": false,
+          "associated_evidence_ids": ["ev_tc03_tam"],
+          "expected_status": "contradicted",
+          "expected_rejection_reason_substring": "contradictory trend",
+          "ground_truth": {
+            "passage_alignment": "contradicted",
+            "source_credibility_tier": "tier2_industry",
+            "empirical_truth": "unknown",
+            "empirical_notes": "Passage directly refutes the claim by stating market contracted down from benchmark."
+          },
+          "explanation": "Evidence describing a sharp drop or contraction down from the benchmark figure triggers contradicted status."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Trend reversal and contraction indicators ('down from', 'contraction of') must trigger contradicted status."
+    },
+    {
+      "case_id": "TC-04",
+      "case_name": "Currency Mismatch in Market Sizing",
+      "category": "currency_mismatch",
+      "description": "A claim asserting SAM in EUR (€8B) evaluated against evidence specifying USD ($8B).",
+      "startup_input": {
+        "startup_name": "AgriSense",
+        "idea": "IoT sensor networks for automated soil moisture analysis and precision irrigation.",
+        "industry": "AgriTech",
+        "target_customers": "Commercial greenhouse and farm operators",
+        "target_country": "Global",
+        "business_model": "Hardware plus SaaS"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "ev_tc04_sam",
+          "url": "https://synthetic-fixtures.vora.internal/agritech-sizing-usd",
+          "publisher": "synthetic-fixtures.vora.internal",
+          "publication_date": "2026-02-15",
+          "passage": "Serviceable addressable market (SAM) for precision irrigation reached $8 billion in 2026.",
+          "passage_field": "excerpt",
+          "target_country": "Global",
+          "source_credibility_tier": "tier2_industry",
+          "source_type": "industry_report",
+          "is_synthetic": true,
+          "synthetic_notes": "Synthetic fixture using USD currency symbol."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "clm_tc04_sam",
+          "claim_text": "Serviceable Addressable Market (SAM): €8B in 2026",
+          "category": "market_size",
+          "numeric_value": 8000000000.0,
+          "unit": "Billion",
+          "currency": "EUR",
+          "geography": "Global",
+          "relevant_date": "2026",
+          "is_assumption": false,
+          "associated_evidence_ids": ["ev_tc04_sam"],
+          "expected_status": "contradicted",
+          "expected_rejection_reason_substring": "Currency conflict",
+          "ground_truth": {
+            "passage_alignment": "contradicted",
+            "source_credibility_tier": "tier2_industry",
+            "empirical_truth": "unknown",
+            "empirical_notes": "Passage specifies $8B USD, which conflicts with claim's €8B EUR assertion."
+          },
+          "explanation": "Claim explicitly specifies EUR while evidence explicitly specifies USD, causing a currency mismatch conflict."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "When claim and evidence explicitly assert differing currencies for the same numeric figure, status must be contradicted."
+    },
+    {
+      "case_id": "TC-05",
+      "case_name": "Numerical-Scale Mismatch (Billion vs Million)",
+      "category": "numerical_scale_mismatch",
+      "description": "A claim asserting $50 Billion TAM evaluated against evidence stating $50 Million.",
+      "startup_input": {
+        "startup_name": "VoltAnalytics",
+        "idea": "Predictive battery health management software for fleet electrification.",
+        "industry": "CleanTech",
+        "target_customers": "Fleet operators and EV bus transit agencies",
+        "target_country": "Global",
+        "business_model": "Enterprise SaaS"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "ev_tc05_tam",
+          "url": "https://synthetic-fixtures.vora.internal/battery-market-million",
+          "publisher": "synthetic-fixtures.vora.internal",
+          "publication_date": "2026-01-20",
+          "passage": "Total addressable market for commercial fleet battery analytics reached $50 million in 2026.",
+          "passage_field": "snippet",
+          "target_country": "Global",
+          "source_credibility_tier": "tier2_industry",
+          "source_type": "search_result",
+          "is_synthetic": true,
+          "synthetic_notes": "Synthetic fixture asserting $50 million scale."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "clm_tc05_tam",
+          "claim_text": "Total Addressable Market (TAM): $50B in 2026",
+          "category": "market_size",
+          "numeric_value": 50000000000.0,
+          "unit": "Billion",
+          "currency": "USD",
+          "geography": "Global",
+          "relevant_date": "2026",
+          "is_assumption": false,
+          "associated_evidence_ids": ["ev_tc05_tam"],
+          "expected_status": "contradicted",
+          "expected_rejection_reason_substring": "Scale conflict",
+          "ground_truth": {
+            "passage_alignment": "contradicted",
+            "source_credibility_tier": "tier2_industry",
+            "empirical_truth": "unknown",
+            "empirical_notes": "Passage specifies $50 million (10^6), which is 1,000x smaller than claim's $50 billion (10^9)."
+          },
+          "explanation": "Claim asserts billion scale while source specifies million scale, triggering scale conflict contradiction."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Order-of-magnitude scale divergence (billion vs million) must trigger contradicted status."
+    },
+    {
+      "case_id": "TC-06",
+      "case_name": "Geographic Scope Mismatch (India vs Germany)",
+      "category": "geographic_mismatch",
+      "description": "A claim asserting $15B market size in India evaluated against evidence covering Germany.",
+      "startup_input": {
+        "startup_name": "QuickRoute",
+        "idea": "Hyper-local last-mile delivery route optimization for tier-2 Indian logistics.",
+        "industry": "Logistics",
+        "target_customers": "Indian logistics companies and e-commerce 3PLs",
+        "target_country": "India",
+        "business_model": "Per-drop optimization fee"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "ev_tc06_tam",
+          "url": "https://synthetic-fixtures.vora.internal/german-logistics-report",
+          "publisher": "synthetic-fixtures.vora.internal",
+          "publication_date": "2026-02-01",
+          "passage": "Commercial fleet logistics optimization market reached $15 billion in Germany in 2026.",
+          "passage_field": "excerpt",
+          "target_country": "Germany",
+          "source_credibility_tier": "tier2_industry",
+          "source_type": "industry_report",
+          "is_synthetic": true,
+          "synthetic_notes": "Synthetic fixture covering Germany."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "clm_tc06_tam",
+          "claim_text": "Total Addressable Market (TAM): $15B in 2026",
+          "category": "market_size",
+          "numeric_value": 15000000000.0,
+          "unit": "Billion",
+          "currency": "USD",
+          "geography": "India",
+          "relevant_date": "2026",
+          "is_assumption": false,
+          "associated_evidence_ids": ["ev_tc06_tam"],
+          "expected_status": "unverified",
+          "expected_rejection_reason_substring": "Geographic scope mismatch",
+          "ground_truth": {
+            "passage_alignment": "unsupported",
+            "source_credibility_tier": "tier2_industry",
+            "empirical_truth": "unknown",
+            "empirical_notes": "Evidence pertains to Germany; it cannot verify a claim about India."
+          },
+          "explanation": "Non-global regional country mismatch (India vs Germany) prevents verification."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Country-specific claims must not be verified by evidence belonging to a different regional country."
+    },
+    {
+      "case_id": "TC-07",
+      "case_name": "Temporal Baseline Mismatch (Ancient Baseline)",
+      "category": "temporal_mismatch",
+      "description": "A claim asserting $30B market size in 2026 evaluated against an obsolete 2012 study.",
+      "startup_input": {
+        "startup_name": "SecurePass",
+        "idea": "Biometric passwordless authentication SDK for mobile banking apps.",
+        "industry": "CyberSecurity",
+        "target_customers": "Retail banks and neo-banking fintechs",
+        "target_country": "Global",
+        "business_model": "Monthly active user pricing"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "ev_tc07_tam",
+          "url": "https://synthetic-fixtures.vora.internal/identity-report-2012",
+          "publisher": "synthetic-fixtures.vora.internal",
+          "publication_date": "2012-05-10",
+          "passage": "Global enterprise identity verification market reached $30 billion in 2012.",
+          "passage_field": "snippet",
+          "target_country": "Global",
+          "source_credibility_tier": "tier2_industry",
+          "source_type": "search_result",
+          "is_synthetic": true,
+          "synthetic_notes": "Synthetic fixture with 2012 publication year."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "clm_tc07_tam",
+          "claim_text": "Total Addressable Market (TAM): $30B in 2026",
+          "category": "market_size",
+          "numeric_value": 30000000000.0,
+          "unit": "Billion",
+          "currency": "USD",
+          "geography": "Global",
+          "relevant_date": "2026",
+          "is_assumption": false,
+          "associated_evidence_ids": ["ev_tc07_tam"],
+          "expected_status": "unverified",
+          "expected_rejection_reason_substring": "Temporal baseline mismatch",
+          "ground_truth": {
+            "passage_alignment": "unsupported",
+            "source_credibility_tier": "tier2_industry",
+            "empirical_truth": "unknown",
+            "empirical_notes": "2012 evidence is 14 years older than the 2026 claim, exceeding the 5-year maximum threshold."
+          },
+          "explanation": "Evidence published more than 5 years prior to the target year cannot verify the claim."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Evidence with a publication baseline > 5 years older than the claim year must be rejected for temporal baseline mismatch."
+    },
+    {
+      "case_id": "TC-08",
+      "case_name": "Missing Market Data and Evidence Records",
+      "category": "missing_market_data",
+      "description": "Startup with TAM ($20B) and SOM ($500M) but no SAM and completely empty collector evidence.",
+      "startup_input": {
+        "startup_name": "TalentMatch",
+        "idea": "Autonomous technical recruiting agent matching candidate GitHub profiles to open jobs.",
+        "industry": "HRTech",
+        "target_customers": "Tech startups and recruitment agencies",
+        "target_country": "Global",
+        "business_model": "Success fee per placement"
+      },
+      "mock_collector_evidence": [],
+      "expected_claims": [
+        {
+          "claim_id": "clm_tc08_tam",
+          "claim_text": "Total Addressable Market (TAM): $20B in 2026",
+          "category": "market_size",
+          "numeric_value": 20000000000.0,
+          "unit": "Billion",
+          "currency": "USD",
+          "geography": "Global",
+          "relevant_date": "2026",
+          "is_assumption": false,
+          "associated_evidence_ids": [],
+          "expected_status": "unverified",
+          "expected_rejection_reason_substring": "No supporting evidence provided",
+          "ground_truth": {
+            "passage_alignment": "unsupported",
+            "source_credibility_tier": "tier3_unverified",
+            "empirical_truth": "unknown",
+            "empirical_notes": "Zero external evidence cited."
+          },
+          "explanation": "Claims lacking cited evidence must evaluate to unverified."
+        },
+        {
+          "claim_id": "clm_tc08_som",
+          "claim_text": "Serviceable Obtainable Market (SOM): $500M in 2026",
+          "category": "market_size",
+          "numeric_value": 500000000.0,
+          "unit": "Million",
+          "currency": "USD",
+          "geography": "Global",
+          "relevant_date": "2026",
+          "is_assumption": true,
+          "associated_evidence_ids": [],
+          "expected_status": "assumption",
+          "expected_rejection_reason_substring": "AI-generated hypothesis",
+          "ground_truth": {
+            "passage_alignment": "unsupported",
+            "source_credibility_tier": "tier3_unverified",
+            "empirical_truth": "unknown",
+            "empirical_notes": "Internal capture target assumption."
+          },
+          "explanation": "SOM without external evidence is classified as an assumption."
+        }
+      ],
+      "expected_financial_validity": false,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Missing evidence must yield unverified or assumption status; missing required market inputs must render financial validation unable_to_validate."
+    },
+    {
+      "case_id": "TC-09",
+      "case_name": "Invalid Geographic Boundary Input (Atlantis)",
+      "category": "invalid_country",
+      "description": "Startup targeting an unrecognized mythological territory ('Atlantis') that must abort at the orchestrator edge.",
+      "startup_input": {
+        "startup_name": "SubSeaAI",
+        "idea": "Underwater autonomous surveying drones for submerged pipeline maintenance.",
+        "industry": "Maritime",
+        "target_customers": "Subsea utility operators",
+        "target_country": "Atlantis",
+        "business_model": "Hardware lease plus data analytics"
+      },
+      "mock_collector_evidence": [],
+      "expected_claims": [],
+      "expected_financial_validity": false,
+      "expected_workflow_outcome": "aborted",
+      "evaluation_rule": "An invalid or unrecognized country string must cause orchestrator conditional routing to abort before running downstream agents.",
+      "notes": "Orchestrator halts execution immediately; no claims are extracted."
+    },
+    {
+      "case_id": "TC-10",
+      "case_name": "Claim Supported Only by Discredited Source Tier",
+      "category": "low_credibility_source",
+      "description": "A $80B TAM claim supported verbatim by an unverified rumor blog. Highlights the distinction between passage alignment and source credibility.",
+      "startup_input": {
+        "startup_name": "QuantumCloud",
+        "idea": "Distributed quantum gate simulator for materials science algorithms.",
+        "industry": "DeepTech",
+        "target_customers": "Academic research institutes and enterprise R&D teams",
+        "target_country": "Global",
+        "business_model": "Compute time subscription"
+      },
+      "mock_collector_evidence": [
+        {
+          "evidence_id": "ev_tc10_tam",
+          "url": "https://synthetic-rumor-blog.xyz/post/quantum-market-80b",
+          "publisher": "synthetic-rumor-blog.xyz",
+          "publication_date": "2026-02-12",
+          "passage": "Quantum cloud computing total addressable market reaches $80 billion in 2026 according to anonymous marketing projections.",
+          "passage_field": "snippet",
+          "target_country": "Global",
+          "source_credibility_tier": "tier4_discredited",
+          "source_type": "search_result",
+          "is_synthetic": true,
+          "synthetic_notes": "Synthetic fixture representing a tier4 unverified content farm."
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "clm_tc10_tam",
+          "claim_text": "Total Addressable Market (TAM): $80B in 2026",
+          "category": "market_size",
+          "numeric_value": 80000000000.0,
+          "unit": "Billion",
+          "currency": "USD",
+          "geography": "Global",
+          "relevant_date": "2026",
+          "is_assumption": false,
+          "associated_evidence_ids": ["ev_tc10_tam"],
+          "expected_status": "verified",
+          "expected_rejection_reason_substring": null,
+          "ground_truth": {
+            "passage_alignment": "supported",
+            "source_credibility_tier": "tier4_discredited",
+            "empirical_truth": "unknown",
+            "empirical_notes": "Supported by cited text verbatim, but the source belongs to tier4_discredited; factual accuracy in the real world cannot be assumed."
+          },
+          "explanation": "Existing engine verifies the claim on text passage alignment. This case benchmarks the architectural gap where source tiering is not yet applied in production."
+        }
+      ],
+      "expected_financial_validity": true,
+      "expected_workflow_outcome": "completed",
+      "evaluation_rule": "Documents existing engine behavior (verifies on text passage) while annotating ground truth as tier4_discredited."
+    }
+  ]
+}
